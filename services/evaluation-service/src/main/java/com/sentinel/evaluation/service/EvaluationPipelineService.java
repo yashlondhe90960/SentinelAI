@@ -100,7 +100,17 @@ public class EvaluationPipelineService {
                 judge.isPresent() ? llmJudgeService.getJudgeModelName() : null,
                 judge.isPresent() ? LlmJudgeService.JUDGE_PROMPT_VERSION : null
         );
-        onlineRun.complete(toJson(Map.of("schemaValid", det.schemaValid(), "groundingScore", det.evidenceGroundingScore())), false, null);
+        boolean onlineFlagged = !det.schemaValid() || det.hallucinationCount() > 0 || det.evidenceGroundingScore() < 0.75;
+        onlineRun.complete(
+                toJson(Map.of(
+                        "schemaValidityRate", det.schemaValid() ? 1.0 : 0.0,
+                        "avgGroundingScore", det.evidenceGroundingScore(),
+                        "hallucinationRate", det.hallucinationCount() > 0 ? 1.0 : 0.0,
+                        "avgCompletenessScore", det.completenessScore()
+                )),
+                onlineFlagged,
+                toJson(det.issues())
+        );
         runRepository.save(onlineRun);
 
         EvaluationResult result = persistResult(onlineRun.getId(), null, payload.diagnosisId(), "ONLINE", 1, candidate, det, judge);

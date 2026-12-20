@@ -13,7 +13,8 @@ if (Test-Path $EnvFile) {
     Get-Content $EnvFile | Where-Object { $_ -and $_ -notmatch '^\s*#' } | ForEach-Object {
         $parts = $_ -split '=', 2
         if ($parts.Length -eq 2) {
-            [Environment]::SetEnvironmentVariable($parts[0].Trim(), $parts[1].Trim(), 'Process')
+            $val = $parts[1].Trim().Trim('"').Trim("'")
+            [Environment]::SetEnvironmentVariable($parts[0].Trim(), $val, 'Process')
         }
     }
 } else {
