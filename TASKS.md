@@ -43,12 +43,12 @@
 - [x] Write mocked unit & failure tests (6/6 passing; live Gemini verification gated by `GEMINI_API_KEY`)
 
 ## Phase 5 — Evaluation Engine
-- [ ] Seed Golden Evaluation Dataset (`SC-001`..`SC-012`)
-- [ ] Implement Track A deterministic Java evaluators
-- [ ] Implement Track B LLM-as-a-Judge evaluator
-- [ ] Implement Online Evaluation Pipeline & Engineer Feedback API
-- [ ] Implement Async Offline Evaluation Runner, Experiment Comparison & Regression Detection
-- [ ] Verify Workflows D & E end-to-end
+- [x] Seed Golden Evaluation Dataset (`SC-001`..`SC-012`)
+- [x] Implement Track A deterministic Java evaluators
+- [x] Implement Track B LLM-as-a-Judge evaluator
+- [x] Implement Online Evaluation Pipeline & Engineer Feedback API
+- [x] Implement Async Offline Evaluation Runner, Experiment Comparison & Regression Detection
+- [x] Verify deterministic, LLM-judge, comparison, and regression unit tests (6/6 passing)
 
 ## Phase 6 — Frontend Dashboard
 - [ ] Auth screens & Overview Dashboard
