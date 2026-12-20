@@ -5,7 +5,11 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sentinel.contracts.EventEnvelope;
 import com.sentinel.contracts.SentinelTopics;
 import com.sentinel.contracts.events.TelemetryIngestedPayload;
+import com.sentinel.observability.detection.AnomalyDetectionEngine;
+import com.sentinel.observability.detection.CrossServiceCorrelator;
+import com.sentinel.observability.domain.Anomaly;
 import com.sentinel.observability.domain.ProcessedEvent;
+import com.sentinel.observability.domain.ServiceNode;
 import com.sentinel.observability.repository.ProcessedEventRepository;
 import com.sentinel.observability.service.ServiceTopologyService;
 import org.slf4j.Logger;
@@ -13,6 +17,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Component
 public class TelemetryEventConsumer {
@@ -22,15 +28,21 @@ public class TelemetryEventConsumer {
 
     private final ProcessedEventRepository processedEventRepository;
     private final ServiceTopologyService topologyService;
+    private final AnomalyDetectionEngine anomalyDetectionEngine;
+    private final CrossServiceCorrelator crossServiceCorrelator;
     private final ObjectMapper objectMapper;
 
     public TelemetryEventConsumer(
             ProcessedEventRepository processedEventRepository,
             ServiceTopologyService topologyService,
+            AnomalyDetectionEngine anomalyDetectionEngine,
+            CrossServiceCorrelator crossServiceCorrelator,
             ObjectMapper objectMapper
     ) {
         this.processedEventRepository = processedEventRepository;
         this.topologyService = topologyService;
+        this.anomalyDetectionEngine = anomalyDetectionEngine;
+        this.crossServiceCorrelator = crossServiceCorrelator;
         this.objectMapper = objectMapper;
     }
 
@@ -48,7 +60,11 @@ public class TelemetryEventConsumer {
             return;
         }
         TelemetryIngestedPayload payload = envelope.payload();
-        topologyService.ensureServiceExists(payload.serviceName(), payload.environment(), payload.eventTimestamp());
+        ServiceNode node = topologyService.ensureServiceExists(payload.serviceName(), payload.environment(), payload.eventTimestamp());
+        List<Anomaly> detected = anomalyDetectionEngine.evaluate(payload, node, envelope.correlationId());
+        for (Anomaly anomaly : detected) {
+            crossServiceCorrelator.correlate(anomaly);
+        }
         processedEventRepository.save(new ProcessedEvent(envelope.eventId(), CONSUMER_GROUP));
     }
 }

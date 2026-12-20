@@ -30,10 +30,10 @@
 - [x] Implement `observability-service` base (Service Registry, Topology CRUD, Kafka Consumer + DLT)
 
 ## Phase 3 — Observability Engine & Simulator
-- [ ] Implement 6 deterministic Java anomaly detectors + configurable rules
-- [ ] Implement Cross-Service Correlator + Anomaly Lifecycle
-- [ ] Build `simulator/telemetry-simulator` (5 services, seeded normal & failure scenarios)
-- [ ] Verify Workflows A & B end-to-end
+- [x] Implement 6 deterministic Java anomaly detectors + configurable rules
+- [x] Implement Cross-Service Correlator + Anomaly Lifecycle
+- [x] Build `simulator/telemetry-simulator` (5 services, seeded normal & failure scenarios)
+- [x] Verify deterministic detection, correlation, and simulator unit tests (live E2E verified in Phase 7)
 
 ## Phase 4 — AI Diagnosis Engine
 - [ ] Integrate Spring AI + Google Gemini (`spring-ai-starter-model-google-genai`)

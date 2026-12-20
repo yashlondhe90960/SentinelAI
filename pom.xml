@@ -26,6 +26,7 @@
         <module>services/observability-service</module>
         <module>services/ai-diagnosis-service</module>
         <module>services/evaluation-service</module>
+        <module>simulator/telemetry-simulator</module>
     </modules>
 
     <properties>
