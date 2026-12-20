@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { AppShell } from "@/components/AppShell";
 
 export const metadata: Metadata = {
   title: "Sentinel AI — Intelligent Observability & AI Evaluation",
@@ -14,7 +15,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className="min-h-screen bg-obsidian text-zinc-100 antialiased">
-        {children}
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

@@ -51,11 +51,11 @@
 - [x] Verify deterministic, LLM-judge, comparison, and regression unit tests (6/6 passing)
 
 ## Phase 6 — Frontend Dashboard
-- [ ] Auth screens & Overview Dashboard
-- [ ] Interactive Service Topology (`@xyflow/react`) & Service Details
-- [ ] Telemetry Explorer (Logs, Metrics Recharts, Traces)
-- [ ] Anomaly Explorer/Details & AI Diagnosis Details
-- [ ] Evaluation Dashboard, Dataset Management, Experiment Drill-down, Model/Prompt Comparison, Settings
+- [x] Auth screens & Overview Dashboard (`/login`, `/`)
+- [x] Interactive Service Topology (`@xyflow/react`) & Service Details (`/topology`, `/services/[serviceName]`)
+- [x] Telemetry Explorer (Logs, Metrics Recharts, Traces) (`/telemetry`)
+- [x] Anomaly Explorer/Details & AI Diagnosis Details (`/anomalies`, `/anomalies/[id]`, `/diagnoses/[id]`)
+- [x] Evaluation Dashboard, Dataset Management, Experiment Drill-down, Model/Prompt Comparison, Settings (`/evaluations/**`, `/settings`)
 
 ## Phase 7 — Integration & Reliability
 - [ ] End-to-end verification of Workflows A–E
