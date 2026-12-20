@@ -24,10 +24,10 @@
 - [x] Start `infra` profile and verify PostgreSQL, Kafka (KRaft), and Redis
 
 ## Phase 2 — Core Backend
-- [ ] Implement `auth-service` (JWT, RBAC, Refresh Tokens, Audit Log, Flyway, tests)
-- [ ] Implement `api-gateway` (Routing, JWT filter, CORS, Redis Rate Limiter)
-- [ ] Implement `telemetry-service` (Ingestion, Idempotency, Kafka Producer, Query APIs, Retention, tests)
-- [ ] Implement `observability-service` base (Service Registry, Topology CRUD, Kafka Consumer + DLT)
+- [x] Implement `auth-service` (JWT, RBAC, Refresh Tokens, Audit Log, Flyway, tests)
+- [x] Implement `api-gateway` (Routing, JWT filter, CORS, Redis Rate Limiter)
+- [x] Implement `telemetry-service` (Ingestion, Idempotency, Kafka Producer, Query APIs, Retention, tests)
+- [x] Implement `observability-service` base (Service Registry, Topology CRUD, Kafka Consumer + DLT)
 
 ## Phase 3 — Observability Engine & Simulator
 - [ ] Implement 6 deterministic Java anomaly detectors + configurable rules

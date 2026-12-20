@@ -16,6 +16,14 @@ spring:
     enabled: true
     baseline-on-migrate: true
 
+sentinel:
+  security:
+    jwt-secret: ${JWT_SECRET:sentinel-ai-local-dev-jwt-secret-key-change-in-prod-2026}
+    access-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:900000}
+    refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
+  seed:
+    enabled: ${SENTINEL_SEED_ENABLED:true}
+
 management:
   endpoints:
     web:
