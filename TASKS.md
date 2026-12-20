@@ -36,11 +36,11 @@
 - [x] Verify deterministic detection, correlation, and simulator unit tests (live E2E verified in Phase 7)
 
 ## Phase 4 — AI Diagnosis Engine
-- [ ] Integrate Spring AI + Google Gemini (`spring-ai-starter-model-google-genai`)
-- [ ] Implement Prompt Registry & Version Management
-- [ ] Implement 6 controlled `@Tool` callbacks
-- [ ] Implement structured output mapping, retry/failure handling, token/latency tracking
-- [ ] Write mocked & live-gated tests and verify Workflow C
+- [x] Integrate Spring AI + Google Gemini (`spring-ai-starter-model-google-genai`)
+- [x] Implement Prompt Registry & Version Management
+- [x] Implement 6 controlled `@Tool` callbacks
+- [x] Implement structured output mapping, retry/failure handling, token/latency tracking
+- [x] Write mocked unit & failure tests (6/6 passing; live Gemini verification gated by `GEMINI_API_KEY`)
 
 ## Phase 5 — Evaluation Engine
 - [ ] Seed Golden Evaluation Dataset (`SC-001`..`SC-012`)

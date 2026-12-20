@@ -17,6 +17,14 @@ spring:
     baseline-on-migrate: true
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: ai-diagnosis-cg
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
   ai:
     model:
       chat: google-genai
@@ -27,6 +35,11 @@ spring:
           options:
             model: ${GEMINI_DEFAULT_MODEL:gemini-2.5-flash}
             temperature: 0.2
+
+sentinel:
+  clients:
+    telemetry-url: ${TELEMETRY_SERVICE_URL:http://localhost:8081}
+    observability-url: ${OBSERVABILITY_SERVICE_URL:http://localhost:8082}
 
 management:
   endpoints:
