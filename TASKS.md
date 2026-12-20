@@ -1,0 +1,69 @@
+# Sentinel AI — Master Task Checklist
+
+## Phase 0 — Discovery & Architecture
+- [x] Inspect workspace and Git status
+- [x] Verify Java, Maven, Node.js, Git, Docker, and Docker Compose versions
+- [x] Inspect Docker availability and host/VM resources
+- [x] Verify Spring Boot, Spring Cloud, and Spring AI Google Gemini compatibility
+- [x] Finalize pinned technology versions
+- [x] Create Product Requirements Document (`docs/architecture/PRD.md`)
+- [x] Create High-Level Design & Mermaid architecture/sequence diagrams (`docs/architecture/HLD.md`)
+- [x] Create Low-Level Design (`docs/architecture/LLD.md`)
+- [x] Create Architecture Decision Records (`docs/architecture/ADR.md`)
+- [x] Create Database Design & ER diagrams (`docs/database/DATABASE_DESIGN.md`)
+- [x] Create Kafka Event Contracts (`docs/events/KAFKA_EVENT_CONTRACTS.md`)
+- [x] Create Implementation Roadmap & Risk Register (`docs/architecture/ROADMAP_AND_RISKS.md`)
+- [x] User review and approval to proceed to Phase 1
+
+## Phase 1 — Project Foundation
+- [x] Create monorepo structure, parent `pom.xml`, Maven Wrapper, `.gitignore`, `.env.example`
+- [x] Create `contracts/sentinel-event-contracts` module
+- [x] Scaffold all 6 Spring Boot services with Actuator health checks
+- [x] Scaffold Next.js 15 frontend (`frontend/sentinel-dashboard`)
+- [x] Create profiled `docker-compose.yml` and Postgres 5-DB init script
+- [x] Start `infra` profile and verify PostgreSQL, Kafka (KRaft), and Redis
+
+## Phase 2 — Core Backend
+- [ ] Implement `auth-service` (JWT, RBAC, Refresh Tokens, Audit Log, Flyway, tests)
+- [ ] Implement `api-gateway` (Routing, JWT filter, CORS, Redis Rate Limiter)
+- [ ] Implement `telemetry-service` (Ingestion, Idempotency, Kafka Producer, Query APIs, Retention, tests)
+- [ ] Implement `observability-service` base (Service Registry, Topology CRUD, Kafka Consumer + DLT)
+
+## Phase 3 — Observability Engine & Simulator
+- [ ] Implement 6 deterministic Java anomaly detectors + configurable rules
+- [ ] Implement Cross-Service Correlator + Anomaly Lifecycle
+- [ ] Build `simulator/telemetry-simulator` (5 services, seeded normal & failure scenarios)
+- [ ] Verify Workflows A & B end-to-end
+
+## Phase 4 — AI Diagnosis Engine
+- [ ] Integrate Spring AI + Google Gemini (`spring-ai-starter-model-google-genai`)
+- [ ] Implement Prompt Registry & Version Management
+- [ ] Implement 6 controlled `@Tool` callbacks
+- [ ] Implement structured output mapping, retry/failure handling, token/latency tracking
+- [ ] Write mocked & live-gated tests and verify Workflow C
+
+## Phase 5 — Evaluation Engine
+- [ ] Seed Golden Evaluation Dataset (`SC-001`..`SC-012`)
+- [ ] Implement Track A deterministic Java evaluators
+- [ ] Implement Track B LLM-as-a-Judge evaluator
+- [ ] Implement Online Evaluation Pipeline & Engineer Feedback API
+- [ ] Implement Async Offline Evaluation Runner, Experiment Comparison & Regression Detection
+- [ ] Verify Workflows D & E end-to-end
+
+## Phase 6 — Frontend Dashboard
+- [ ] Auth screens & Overview Dashboard
+- [ ] Interactive Service Topology (`@xyflow/react`) & Service Details
+- [ ] Telemetry Explorer (Logs, Metrics Recharts, Traces)
+- [ ] Anomaly Explorer/Details & AI Diagnosis Details
+- [ ] Evaluation Dashboard, Dataset Management, Experiment Drill-down, Model/Prompt Comparison, Settings
+
+## Phase 7 — Integration & Reliability
+- [ ] End-to-end verification of Workflows A–E
+- [ ] Fault-injection tests (duplicates, Kafka retries/DLT, Gemini outage, malformed LLM output)
+- [ ] Full Testcontainers & frontend verification suite
+
+## Phase 8 — Deployment & Release
+- [ ] Slim multi-stage Dockerfiles & Compose profiles verification
+- [ ] Prometheus, Grafana dashboards & OpenTelemetry setup
+- [ ] GitHub Actions CI/CD workflows
+- [ ] Final README, API/Deployment/Troubleshooting docs & demo walkthrough

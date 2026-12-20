@@ -1,0 +1,45 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: api-gateway
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:sentinel_redis_dev}
+  cloud:
+    gateway:
+      routes:
+        - id: auth-service
+          uri: ${AUTH_SERVICE_URL:http://localhost:8086}
+          predicates:
+            - Path=/api/v1/auth/**,/api/v1/audit-logs/**
+        - id: telemetry-service
+          uri: ${TELEMETRY_SERVICE_URL:http://localhost:8081}
+          predicates:
+            - Path=/api/v1/telemetry/**
+        - id: observability-service
+          uri: ${OBSERVABILITY_SERVICE_URL:http://localhost:8082}
+          predicates:
+            - Path=/api/v1/services/**,/api/v1/topology/**,/api/v1/anomalies/**
+        - id: ai-diagnosis-service
+          uri: ${AI_DIAGNOSIS_SERVICE_URL:http://localhost:8083}
+          predicates:
+            - Path=/api/v1/diagnoses/**,/api/v1/prompts/**
+        - id: evaluation-service
+          uri: ${EVALUATION_SERVICE_URL:http://localhost:8084}
+          predicates:
+            - Path=/api/v1/evaluations/**,/api/v1/datasets/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: always
