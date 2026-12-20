@@ -64,7 +64,7 @@
 - [x] Resolved runtime environment conflicts (JDK 21 resolution via `JAVA_HOME`, Docker Postgres on `:5434`)
 
 ## Phase 8 — Deployment & Release
-- [ ] Slim multi-stage Dockerfiles & Compose profiles verification
-- [ ] Prometheus, Grafana dashboards & OpenTelemetry setup
-- [ ] GitHub Actions CI/CD workflows
-- [ ] Final README, API/Deployment/Troubleshooting docs & demo walkthrough
+- [x] Slim multi-stage Dockerfiles & Compose profiles validated (`infra`, `monitoring`, `full-stack`)
+- [x] Prometheus, Grafana pre-provisioned dashboard & OpenTelemetry collector config
+- [x] GitHub Actions CI/CD workflow (`.github/workflows/ci.yml`)
+- [x] Final `README.md`, `CONTRIBUTING.md`, `DEPLOYMENT_GUIDE.md`, and `TROUBLESHOOTING.md`

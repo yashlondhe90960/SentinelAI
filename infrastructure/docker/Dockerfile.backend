@@ -1,0 +1,26 @@
+# Reusable multi-stage Dockerfile for Sentinel AI Spring Boot microservices.
+# Build from repo root:
+#   docker build -f infrastructure/docker/Dockerfile.backend --build-arg SERVICE_NAME=auth-service -t sentinel-auth .
+
+FROM maven:3.9.9-eclipse-temurin-21-alpine AS builder
+ARG SERVICE_NAME
+WORKDIR /workspace
+
+COPY pom.xml ./
+COPY contracts ./contracts
+COPY services ./services
+COPY simulator ./simulator
+
+RUN mvn -B -pl services/${SERVICE_NAME} -am package -DskipTests
+
+FROM eclipse-temurin:21-jre-alpine AS runtime
+ARG SERVICE_NAME
+RUN addgroup -S sentinel && adduser -S sentinel -G sentinel
+WORKDIR /app
+
+COPY --from=builder /workspace/services/${SERVICE_NAME}/target/${SERVICE_NAME}-0.1.0-SNAPSHOT.jar /app/app.jar
+RUN chown sentinel:sentinel /app/app.jar
+USER sentinel
+
+ENV JAVA_TOOL_OPTIONS="-Xms96m -Xmx224m -XX:+UseSerialGC"
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]
