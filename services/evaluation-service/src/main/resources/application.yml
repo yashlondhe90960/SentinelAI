@@ -5,7 +5,7 @@ spring:
   application:
     name: evaluation-service
   datasource:
-    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/sentinel_evaluation
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5434}/sentinel_evaluation
     username: ${POSTGRES_USER:sentinel}
     password: ${POSTGRES_PASSWORD:sentinel_dev_password}
   jpa:

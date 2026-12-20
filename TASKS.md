@@ -58,9 +58,10 @@
 - [x] Evaluation Dashboard, Dataset Management, Experiment Drill-down, Model/Prompt Comparison, Settings (`/evaluations/**`, `/settings`)
 
 ## Phase 7 — Integration & Reliability
-- [ ] End-to-end verification of Workflows A–E
-- [ ] Fault-injection tests (duplicates, Kafka retries/DLT, Gemini outage, malformed LLM output)
-- [ ] Full Testcontainers & frontend verification suite
+- [x] End-to-end live verification across all 6 backend services + Postgres + Kafka + Redis
+- [x] Fault-injection & idempotency tests (duplicates, malformed LLM output, provider outage, 401 security guard)
+- [x] Dev launcher & E2E scripts (`scripts/start-dev.ps1`, `scripts/stop-dev.ps1`, `scripts/run-e2e-verify.ps1`)
+- [x] Resolved runtime environment conflicts (JDK 21 resolution via `JAVA_HOME`, Docker Postgres on `:5434`)
 
 ## Phase 8 — Deployment & Release
 - [ ] Slim multi-stage Dockerfiles & Compose profiles verification
